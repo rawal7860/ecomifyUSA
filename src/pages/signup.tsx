@@ -7,11 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { authService } from "@/services/authService";
+import { authService, safeNext } from "@/services/authService";
 import { CheckCircle2, Building2, Star } from "lucide-react";
 
 export default function SignupPage() {
     const router = useRouter();
+    const next = safeNext(router.query.next);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -32,22 +33,16 @@ export default function SignupPage() {
         }
 
         try {
-            const result = await authService.signUp(email, password, fullName);
-
-            // Check for "User already registered" error
-            if (result.error && result.error.message === "USER_ALREADY_EXISTS") {
-                setError("This email is already registered. Redirecting to login...");
-                setTimeout(() => {
-                    router.push("/login");
-                }, 2000);
-                return;
+            const result = await authService.signUp(email.trim(), password, fullName.trim(), next);
+            if (result.error) {
+                setError("This email already has an account. Please sign in instead.");
+            } else if (result.data?.session) {
+                await router.push(next);
+            } else {
+                setSuccess(true);
             }
-
-            // Success - redirect to login
-            router.push("/login?message=Check your email to confirm your account");
-        } catch (err: any) {
-            console.error("Signup error:", err);
-            setError(err.message || "Failed to create account. Please try again.");
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "We could not create your account. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -126,7 +121,7 @@ export default function SignupPage() {
                                     <Alert className="border-green-200 bg-green-50">
                                         <CheckCircle2 className="w-4 h-4 text-green-600" />
                                         <AlertDescription className="text-green-800">
-                                            Account created! Redirecting to sign in...
+                                            Almost done. We sent a link to {email}. Open it to confirm your email and enter your portal.
                                         </AlertDescription>
                                     </Alert>
                                 )}
@@ -158,7 +153,7 @@ export default function SignupPage() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="password">Password</Label>
+                                    <Label htmlFor="password">Password (at least 8 characters)</Label>
                                     <Input
                                         id="password"
                                         type="password"
@@ -167,7 +162,7 @@ export default function SignupPage() {
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
                                         disabled={loading}
-                                        minLength={6}
+                                        minLength={8}
                                     />
                                 </div>
 
@@ -181,7 +176,7 @@ export default function SignupPage() {
                                         onChange={(e) => setConfirmPassword(e.target.value)}
                                         required
                                         disabled={loading}
-                                        minLength={6}
+                                        minLength={8}
                                     />
                                 </div>
                             </CardContent>
@@ -190,14 +185,14 @@ export default function SignupPage() {
                                 <Button
                                     type="submit"
                                     className="w-full bg-blue-600 hover:bg-blue-700"
-                                    disabled={loading}
+                                    disabled={loading || success}
                                 >
                                     {loading ? "Creating Account..." : "Create Account"}
                                 </Button>
 
                                 <p className="text-sm text-center text-slate-600">
                                     Already have an account?{" "}
-                                    <Link href="/login" className="text-blue-600 hover:text-blue-700 font-semibold">
+                                    <Link href={{ pathname: "/login", query: router.query.next ? { next } : {} }} className="text-blue-600 hover:text-blue-700 font-semibold">
                                         Sign In
                                     </Link>
                                 </p>

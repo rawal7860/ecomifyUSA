@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, FileText, CheckCircle2, Globe, TrendingUp, Shield, ArrowLeft } from "lucide-react";
+import AccountLink from "@/components/AccountLink";
 import Logo from "@/components/Logo";
 import Footer from "@/components/Footer";
 
@@ -10,6 +11,7 @@ export default function ServicesPage() {
   const services = [
     {
       icon: DollarSign,
+      id: "sales-tax-setup",
       title: "US Sales Tax Compliance",
       price: "$500 setup + $150/mo",
       desc: "Technical implementation partner for TaxJar. Nexus audit, product mapping, API integration for custom e-commerce.",
@@ -17,6 +19,7 @@ export default function ServicesPage() {
     },
     {
       icon: TrendingUp,
+      id: "delaware-franchise-tax",
       title: "Delaware Franchise Tax",
       price: "$400 (includes IRS 1120)",
       desc: "Reduce your tax bill legally. We switch from Authorized Shares to Assumed Par Value Method to minimize taxes.",
@@ -24,6 +27,7 @@ export default function ServicesPage() {
     },
     {
       icon: Shield,
+      id: "permit-recovery",
       title: "Sales Tax Permit Recovery",
       price: "$500 (up to 4 states)",
       desc: "Lost portal logins from previous freelancer? We recover access, file delinquent returns, and cancel unwanted permits.",
@@ -31,6 +35,7 @@ export default function ServicesPage() {
     },
     {
       icon: CheckCircle2,
+      id: "tax-exemption",
       title: "Amazon/Walmart Tax Exemption",
       price: "$275 (46 states)",
       desc: "Stop paying tax on wholesale purchases. We get you exempt in 44+ states even with ITIN (no SSN).",
@@ -38,6 +43,7 @@ export default function ServicesPage() {
     },
     {
       icon: FileText,
+      id: "starter-bundle",
       title: "LLC Formation + EIN + Permits",
       price: "$400 (Wyoming + 4 states)",
       desc: "Complete US business setup for international entrepreneurs. Wyoming LLC, EIN without SSN, multi-state permits.",
@@ -45,6 +51,7 @@ export default function ServicesPage() {
     },
     {
       icon: Globe,
+      id: "tax-return",
       title: "IRS Tax Filing (Foreign-Owned)",
       price: "Contact for Quote",
       desc: "Form 1120 + Form 5472 compliance for foreign-owned US LLCs. Avoid $25,000+ penalties.",
@@ -62,11 +69,14 @@ export default function ServicesPage() {
         <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
             <Logo />
-            <Link href="/">
-              <Button variant="ghost" className="gap-2">
-                <ArrowLeft className="w-4 h-4" /> Back to Home
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/">
+                <Button variant="ghost" className="gap-2">
+                  <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Back to Home</span>
+                </Button>
+              </Link>
+              <AccountLink />
+            </div>
           </div>
         </header>
 
@@ -97,7 +107,7 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/checkout">
+                  <Link href={`/checkout?service=${service.id}`}>
                     <Button className="w-full bg-slate-900 hover:bg-slate-800">Get Started</Button>
                   </Link>
                 </CardContent>

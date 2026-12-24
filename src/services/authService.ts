@@ -13,24 +13,12 @@ export interface AuthError {
   code?: string;
 }
 
-// Dynamic URL Helper
-const getURL = () => {
-  let url = process?.env?.NEXT_PUBLIC_VERCEL_URL ?? 
-           process?.env?.NEXT_PUBLIC_SITE_URL ?? 
-           'http://localhost:3000'
-  
-  // Handle undefined or null url
-  if (!url) {
-    url = 'http://localhost:3000';
-  }
-  
-  // Ensure url has protocol
-  url = url.startsWith('http') ? url : `https://${url}`
-  
-  // Ensure url ends with slash
-  url = url.endsWith('/') ? url : `${url}/`
-  
-  return url
+// Email links return to the site the visitor is using (live site or preview).
+const siteUrl = (path: string) => `${window.location.origin}${path}`;
+
+/** Only allows redirects to pages on this site. */
+export function safeNext(value: unknown, fallback = "/portal") {
+  return typeof value === "string" && /^\/(?![/\\])/.test(value) ? value : fallback;
 }
 
 export const authService = {
@@ -52,7 +40,7 @@ export const authService = {
   },
 
   // Sign up with email and password
-  async signUp(email: string, password: string, fullName: string) {
+  async signUp(email: string, password: string, fullName: string, next = "/portal") {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -60,13 +48,13 @@ export const authService = {
         data: {
           full_name: fullName,
         },
-        emailRedirectTo: `${getURL()}confirm-email`,
+        emailRedirectTo: siteUrl(`/confirm-email?next=${encodeURIComponent(next)}`),
       },
     });
 
     if (error) {
       // Check if it's a "User already registered" error
-      if (error.message.includes("already registered") || error.status === 422) {
+      if (error.message.includes("already registered") || error.code === "user_already_exists") {
         return { 
           data: null, 
           error: { 
@@ -78,18 +66,12 @@ export const authService = {
       throw error;
     }
 
-    // Create profile entry
-    if (data.user) {
-      const { error: profileError } = await supabase.from("profiles").insert({
-        id: data.user.id,
-        full_name: fullName,
-      });
-
-      if (profileError) {
-        console.error("Error creating profile:", profileError);
-      }
+    // Supabase hides existing accounts: it returns a user without identities instead of an error.
+    if (data.user && !data.session && data.user.identities?.length === 0) {
+      return { data: null, error: { message: "USER_ALREADY_EXISTS" } };
     }
 
+    // The database creates the profile row by itself (handle_new_user trigger).
     return { data, error: null };
   },
 
@@ -142,7 +124,7 @@ export const authService = {
   async resetPassword(email: string): Promise<{ error: AuthError | null }> {
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${getURL()}auth/reset-password`,
+        redirectTo: siteUrl("/auth/reset-password"),
       });
 
       if (error) {
@@ -189,20 +171,4 @@ export const authService = {
   onAuthStateChange(callback: (event: string, session: Session | null) => void) {
     return supabase.auth.onAuthStateChange(callback);
   }
-};
-
-export const signUp = async (email: string, password: string, fullName?: string) => {
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: `${getURL()}/dashboard`,
-      data: {
-        full_name: fullName || ""
-      }
-    }
-  });
-
-  if (error) throw error;
-  return data;
 };

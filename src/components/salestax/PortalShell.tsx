@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import type { ReactNode } from "react";
-import { CalendarDays, FileClock, LayoutDashboard, LogOut, MessageCircle, ShieldCheck, Download } from "lucide-react";
+import { ArrowLeft, CalendarDays, FileClock, LayoutDashboard, LogOut, MessageCircle, ShieldCheck, Download } from "lucide-react";
 import { getSalesTaxSupabase } from "@/lib/salestax";
 
 export function PortalShell({ children, title }: { children: ReactNode; title: string }) {
   const router = useRouter();
   const links = [
+    { href: "/portal", label: "Client portal", icon: ArrowLeft },
     { href: "/salestax/portal/dashboard", label: "Overview", icon: LayoutDashboard },
     { href: "/salestax/portal/states", label: "My states", icon: ShieldCheck },
     { href: "/salestax/portal/filings", label: "Filing history", icon: FileClock },

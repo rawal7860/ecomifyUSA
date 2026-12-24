@@ -143,7 +143,7 @@ export default function IncomeTaxCleanupPage() {
           <div className="text-center bg-gradient-to-r from-indigo-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Get Your Books in Order</h2>
             <p className="text-slate-600 mb-6">Free consultation to assess your needs</p>
-            <Link href="/signup">
+            <Link href="/checkout?service=tax-return">
               <Button size="lg" className="bg-indigo-600 hover:bg-indigo-700 px-12 py-6 text-lg">
                 Schedule Consultation
               </Button>

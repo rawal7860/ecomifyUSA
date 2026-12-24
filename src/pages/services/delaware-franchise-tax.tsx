@@ -115,7 +115,7 @@ export default function DelawareFranchiseTaxPage() {
           <div className="text-center bg-gradient-to-r from-amber-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Avoid Late Penalties</h2>
             <p className="text-slate-600 mb-6">Let us handle your Delaware filing before the March 1st deadline</p>
-            <Link href="/signup">
+            <Link href="/checkout?service=delaware-franchise-tax">
               <Button size="lg" className="bg-amber-600 hover:bg-amber-700 px-12 py-6 text-lg">
                 File Now
               </Button>

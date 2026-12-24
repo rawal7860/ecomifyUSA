@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 
 export type FilingFrequency = "Monthly" | "Quarterly" | "Annual";
 export type FilingStatus = "Filed" | "Pending" | "Due Soon" | "Overdue";
@@ -47,16 +48,9 @@ export interface SalesTaxFiling {
   registration?: SalesTaxRegistration;
 }
 
-let client: SupabaseClient | null = null;
-
+/** Same sign-in as the rest of the site, so clients only log in once. */
 export function getSalesTaxSupabase() {
-  if (!client) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !key) throw new Error("Supabase environment variables are not configured.");
-    client = createClient(url, key);
-  }
-  return client;
+  return supabase as unknown as SupabaseClient;
 }
 
 export function nextDueDate(frequency: FilingFrequency, from = new Date()) {

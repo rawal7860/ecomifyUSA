@@ -50,25 +50,16 @@ export default function UKServicePage() {
   const handleOrder = () => {
     if (!countryInfo) return;
     
-    const orderData = {
-      country: countryInfo.name,
-      countryCode: countryInfo.id,
-      region: "UK",
-      entityType,
-      formationFee: countryInfo.formationFee,
-      confirmationStatementFee: countryInfo.confirmationStatementFee,
-      serviceFee: SERVICE_FEE_GBP,
-      addons: [
-        ...(includeVAT ? ["HMRC VAT Registration"] : []),
-        ...(includeAnnualFiling ? ["Annual Tax Filing (CT600)"] : [])
-      ],
-      totalGBP,
-      totalUSD,
-      currency: "USD" // We bill in USD
-    };
-    
-    sessionStorage.setItem("pendingOrder", JSON.stringify(orderData));
-    router.push("/checkout");
+    router.push({
+      pathname: "/checkout",
+      query: {
+        service: "uk-company-formation",
+        country: countryInfo.id,
+        entity: entityType,
+        ...(includeVAT ? { vat: "1" } : {}),
+        ...(includeAnnualFiling ? { annual: "1" } : {}),
+      },
+    });
   };
 
   if (!router.isReady) return null;

@@ -110,7 +110,7 @@ export default function USSalesTaxCompliancePage() {
 
           {/* CTA */}
           <div className="text-center">
-            <Link href="/signup">
+            <Link href="/checkout?service=sales-tax-filing">
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700 px-12 py-6 text-lg">
                 Get Started Today
               </Button>

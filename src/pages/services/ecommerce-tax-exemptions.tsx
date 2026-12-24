@@ -95,7 +95,7 @@ export default function EcommerceTaxExemptionsPage() {
           <div className="text-center bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Ready to Save on Sales Tax?</h2>
             <p className="text-slate-600 mb-6">Starting at $200 per state</p>
-            <Link href="/signup">
+            <Link href="/checkout?service=tax-exemption">
               <Button size="lg" className="bg-green-600 hover:bg-green-700 px-12 py-6 text-lg">
                 Get Your Certificates
               </Button>

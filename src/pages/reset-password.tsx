@@ -22,8 +22,9 @@ export default function ResetPasswordPage() {
     setLoading(true);
 
     try {
-      await authService.resetPassword(email);
-      setSuccess(true);
+      const { error: resetError } = await authService.resetPassword(email.trim());
+      if (resetError) setError(resetError.message);
+      else setSuccess(true);
     } catch (err: any) {
       setError(err.message || "Failed to send reset email");
     } finally {
@@ -59,7 +60,7 @@ export default function ResetPasswordPage() {
                 <Alert className="border-green-200 bg-green-50">
                   <CheckCircle2 className="w-4 h-4 text-green-600" />
                   <AlertDescription className="text-green-800">
-                    Password reset email sent! Check your inbox.
+                    If this email has an account, a reset link is on its way. Check your inbox and spam folder.
                   </AlertDescription>
                 </Alert>
               )}
