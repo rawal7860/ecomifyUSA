@@ -1,7 +1,7 @@
 // components/Logo.tsx
 import { ShoppingCart, Shield } from "lucide-react";
 
-export default function Logo({ className = "h-7 w-7" }) {
+export default function Logo({ className = "h-7 w-7", onDark = false }) {
     return (
         <div className="flex items-center gap-2">
             {/* Icon */}
@@ -12,7 +12,7 @@ export default function Logo({ className = "h-7 w-7" }) {
             {/* Text */}
             <div className="flex font-bold text-xl tracking-tight">
                 <span className="text-blue-600">ecomify</span>
-                <span className="text-slate-900">USA</span>
+                <span className={onDark ? "text-white" : "text-slate-900"}>USA</span>
             </div>
         </div>
     );

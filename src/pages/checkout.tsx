@@ -5,6 +5,7 @@ import { Check, LoaderCircle } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import Logo from "@/components/Logo";
 import AccountLink from "@/components/AccountLink";
+import { ReviewStrip } from "@/components/Reviews";
 import ServiceFields from "@/components/ServiceFields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -121,6 +122,7 @@ export default function CheckoutPage() {
           ) : !service ? (
             <>
               <h1 className="text-3xl font-bold text-slate-900">What do you need?</h1>
+              <ReviewStrip className="mt-3" />
               <div className="mt-8 space-y-10">
                 {CATEGORIES.map((category) => (
                   <section key={category}>
@@ -202,6 +204,7 @@ export default function CheckoutPage() {
                       <ul className="mt-2 space-y-1.5 text-sm text-slate-600">{service.documents.map((d) => <li key={d.label} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{d.label}{!d.required && " (optional)"}</li>)}</ul>
                     </div>
                   )}
+                  <ReviewStrip className="mt-5 flex-col border-t border-slate-200 pt-5" />
                 </div>
               </aside>
             </form>

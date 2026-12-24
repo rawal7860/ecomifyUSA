@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Building2, Mail, Phone, Globe, MapPin } from "lucide-react";
+import { GOOGLE, TRUSTPILOT } from "@/lib/reviews";
 import Logo from "@/components/Logo";
 
 export default function Footer() {
@@ -11,11 +12,14 @@ export default function Footer() {
                     {/* Column 1: Company Info */}
                     <div className="lg:col-span-2">
                         <div className="mb-4">
-                            <Logo />
+                            <Logo onDark />
                         </div>
                         <p className="text-sm leading-relaxed mb-6 max-w-sm">
                             Leading US & UK business registration agency providing compliance
                             solutions for freelancers and entrepreneurs worldwide.
+                        </p>
+                        <p className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                            {[GOOGLE, TRUSTPILOT].map((p) => <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">★ {p.rating.toFixed(1)} on {p.name} ({p.count})</a>)}
                         </p>
                         <div className="flex gap-3">
                             <a href="mailto:support@ecomifyusa.com" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
@@ -37,6 +41,8 @@ export default function Footer() {
                             <li><Link href="/services" className="hover:text-white transition-colors">USA LLC Formation</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">UK Limited Company</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">Sales Tax Compliance</Link></li>
+                            <li><Link href="/checkout?service=annual-renewal" className="hover:text-white transition-colors">LLC Annual Renewal</Link></li>
+                            <li><Link href="/salestax" className="hover:text-white transition-colors">SalesTaxUS Filing Portal</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">Delaware Franchise Tax</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">Tax Exemption</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">IRS Tax Filing</Link></li>
@@ -80,7 +86,7 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <div className="text-sm text-slate-500">
-                        © {new Date().getFullYear()} ecomifyUSA. All rights reserved.
+                        © {new Date().getFullYear()} ecomifyUSA, a service of <a href="https://salestaxusllc.com" className="underline hover:text-white">SalesTaxUS LLC</a>. All rights reserved.
                     </div>
                     <div className="flex gap-6 text-sm flex-wrap justify-center">
                         <Link href="/privacy-policy" className="text-slate-500 hover:text-white transition-colors">Privacy Policy</Link>

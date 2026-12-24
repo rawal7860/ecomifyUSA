@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { SEO } from "@/components/SEO";
+import { GOOGLE } from "@/lib/reviews";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,7 +59,7 @@ export default function LoginPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Building2 className="w-12 h-12 text-blue-600" />
-                <h1 className="text-4xl font-bold text-slate-900">Salestaxus LLC</h1>
+                <h1 className="text-4xl font-bold text-slate-900">ecomifyUSA</h1>
               </div>
               <p className="text-xl text-slate-600">Your trusted partner in business formation</p>
             </div>
@@ -71,12 +72,12 @@ export default function LoginPage() {
                       <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
-                  <span className="text-sm font-semibold text-slate-700">5.0 Rating on Fiverr</span>
+                  <span className="text-sm font-semibold text-slate-700">{GOOGLE.rating.toFixed(1)} on Google, {GOOGLE.count} reviews</span>
                 </div>
                 
                 <div className="space-y-3">
-                  <p className="text-2xl font-bold text-slate-900">Join 300+ entrepreneurs</p>
-                  <p className="text-slate-600">who trust Salestaxus LLC for their business needs</p>
+                  <p className="text-2xl font-bold text-slate-900">Join 500+ entrepreneurs</p>
+                  <p className="text-slate-600">who trust SalesTaxUS LLC and ecomifyUSA</p>
                 </div>
 
                 <div className="space-y-2 pt-4">
@@ -183,8 +184,8 @@ export default function LoginPage() {
                     <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
-                <p className="font-semibold text-slate-900">Trusted by 300+ entrepreneurs</p>
-                <p className="text-sm text-slate-600">5.0 Rating on Fiverr</p>
+                <p className="font-semibold text-slate-900">Trusted by 500+ entrepreneurs</p>
+                <p className="text-sm text-slate-600">{GOOGLE.rating.toFixed(1)} on Google, {GOOGLE.count} reviews</p>
               </CardContent>
             </Card>
           </div>

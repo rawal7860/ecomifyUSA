@@ -35,8 +35,8 @@ export default function ResetPasswordPage() {
   return (
     <>
       <SEO 
-        title="Reset Password - Salestaxus LLC"
-        description="Reset your Salestaxus LLC account password"
+        title="Reset Password - ecomifyUSA"
+        description="Reset your ecomifyUSA account password"
       />
       
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 flex items-center justify-center p-4">

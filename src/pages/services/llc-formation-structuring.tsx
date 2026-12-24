@@ -8,7 +8,7 @@ export default function LLCFormationStructuringPage() {
   return (
     <>
       <SEO 
-        title="LLC Formation & Structuring | Salestaxus"
+        title="LLC Formation & Structuring | ecomifyUSA"
         description="End-to-end US LLC formation for non-residents, including EIN acquisition and registered agent setup."
       />
 
@@ -17,7 +17,7 @@ export default function LLCFormationStructuringPage() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl text-blue-900 flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-blue-600" />
-              Salestaxus LLC
+              ecomifyUSA
             </Link>
             <Link href="/">
               <Button variant="ghost" size="sm" className="gap-2">

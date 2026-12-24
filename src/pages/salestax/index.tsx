@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import Reviews from "@/components/Reviews";
 import { ArrowRight, BellRing, Check, Globe2, History, LockKeyhole, MapPinned, ShieldCheck, Sparkles } from "lucide-react";
 
 const features = [
@@ -12,9 +13,9 @@ const features = [
 
 export default function SalesTaxLandingPage() {
   return <>
-    <Head><title>Sales Tax Filing Portal | ecomifyUSA</title><meta name="description" content="Track state sales tax registrations, filing history, and upcoming deadlines with the ecomifyUSA portal." /></Head>
+    <Head><title>SalesTaxUS: US Sales Tax Filing and Client Portal | ecomifyUSA</title><meta name="description" content="Track state sales tax registrations, filing history, and upcoming deadlines with the ecomifyUSA portal." /></Head>
     <div className="min-h-screen bg-white text-slate-900">
-      <header className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5"><Link href="/" className="text-xl font-black tracking-tight">ecomify<span className="text-blue-600">USA</span></Link><nav className="flex items-center gap-3"><Link className="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-blue-700" href="/salestax/portal/login">Client login</Link><Link className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700" href="/salestax/portal/register">Create account</Link></nav></div></header>
+      <header className="border-b border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5"><Link href="/" className="text-xl font-black tracking-tight">SalesTax<span className="text-blue-600">US</span><span className="block text-xs font-semibold tracking-normal text-slate-500">by ecomifyUSA</span></Link><nav className="flex items-center gap-1 sm:gap-3"><Link className="hidden px-3 py-2 text-sm font-semibold text-slate-600 hover:text-blue-700 md:block" href="/services">All services</Link><Link className="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-blue-700" href="/salestax/portal/login">Client login</Link><Link className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700" href="/salestax/portal/register">Create account</Link></nav></div></header>
       <main>
         <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-5 py-20 text-white md:py-28">
           <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" /><div className="absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
@@ -25,9 +26,10 @@ export default function SalesTaxLandingPage() {
         </section>
         <section className="border-b border-slate-100 bg-slate-50 px-5 py-8"><div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 text-center sm:grid-cols-3">{[["50+", "countries served"], ["500+", "clients supported"], ["All 50", "US states covered"]].map(([stat, label]) => <div key={label}><p className="text-3xl font-black text-blue-700">{stat}</p><p className="mt-1 text-sm font-medium text-slate-500">{label}</p></div>)}</div></section>
         <section className="px-5 py-20 md:py-24"><div className="mx-auto max-w-7xl"><div className="mx-auto mb-12 max-w-2xl text-center"><span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Everything in one place</span><h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">A clearer way to manage sales tax</h2><p className="mt-4 text-slate-600">Stay organized as your ecommerce business grows across states and platforms.</p></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{features.map(({ icon: Icon, title, description }) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"><div className="mb-5 inline-flex rounded-xl bg-blue-50 p-3 text-blue-700"><Icon className="h-5 w-5" /></div><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p><div className="mt-4 flex items-center gap-2 text-sm font-semibold text-blue-700"><Check className="h-4 w-4" />Built for growing sellers</div></article>)}</div></div></section>
-        <section className="px-5 pb-20"><div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-700 p-8 text-white md:flex-row md:p-12"><div><h2 className="text-2xl font-black md:text-3xl">Ready to get ahead of your next deadline?</h2><p className="mt-2 text-blue-100">Create an account to see your sales tax compliance overview.</p></div><Link href="/salestax/portal/register" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3.5 font-bold text-blue-700 hover:bg-blue-50">Get started <ArrowRight className="h-4 w-4" /></Link></div></section>
+        <Reviews />
+        <section className="px-5 py-20"><div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-700 p-8 text-white md:flex-row md:p-12"><div><h2 className="text-2xl font-black md:text-3xl">Ready to get ahead of your next deadline?</h2><p className="mt-2 text-blue-100">Create an account to see your sales tax compliance overview.</p></div><Link href="/salestax/portal/register" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3.5 font-bold text-blue-700 hover:bg-blue-50">Get started <ArrowRight className="h-4 w-4" /></Link></div></section>
       </main>
-      <footer className="border-t border-slate-200 px-5 py-6 text-center text-sm text-slate-500">© {new Date().getFullYear()} ecomifyUSA · Sales Tax Filing Portal</footer>
+      <footer className="border-t border-slate-200 px-5 py-6 text-center text-sm text-slate-500">© {new Date().getFullYear()} SalesTaxUS LLC, operating <Link href="/" className="underline hover:text-blue-700">ecomifyUSA</Link></footer>
     </div>
   </>;
 }

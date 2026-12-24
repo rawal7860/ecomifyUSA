@@ -78,7 +78,7 @@ export default function UKServicePage() {
   return (
     <>
       <SEO 
-        title={`${countryInfo.name} Company Formation | Salestaxus`}
+        title={`${countryInfo.name} Company Formation | ecomifyUSA`}
         description={`Form your ${countryInfo.name} Limited Company with Companies House. Includes incorporation, registered office, HMRC compliance, and annual filing services.`}
       />
 
@@ -87,7 +87,7 @@ export default function UKServicePage() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl text-blue-900 flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-blue-600" />
-              Salestaxus LLC
+              ecomifyUSA
             </Link>
             <Link href="/">
               <Button variant="ghost" size="sm" className="gap-2">
@@ -270,7 +270,7 @@ export default function UKServicePage() {
                       <span className="font-medium">£{countryInfo.confirmationStatementFee} (${convertGBPtoUSD(countryInfo.confirmationStatementFee)})</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-slate-600">Salestaxus Service Fee</span>
+                      <span className="text-slate-600">ecomifyUSA Service Fee</span>
                       <span className="font-medium text-emerald-600">£{SERVICE_FEE_GBP} (${SERVICE_FEE_USD})</span>
                     </div>
                     

@@ -1,7 +1,8 @@
 /**
  * LLC annual report rules by state, last checked December 2026 against
- * llcuniversity.com and bizreport.com, and corp.delaware.gov for Delaware.
- * Fees are shown to clients as a guide only. The quote confirms the exact amount.
+ * llcuniversity.com and bizreport.com, plus state sources for DE, LA, WA and WY.
+ * Clients are charged these fees at checkout, so check them again every January.
+ * A fee written as one exact amount gives an instant price. Anything else becomes a quote.
  */
 export type RenewalRule =
   | { kind: "none" }
@@ -27,17 +28,17 @@ export const ANNUAL_REPORTS: Record<string, AnnualReport> = {
   DC: { report: "Biennial Report", fee: "$300", rule: { kind: "fixed", month: 4, day: 1, every: 2, first: 1 } },
   FL: fixed("Annual Report", "$138.75", 5, 1),
   GA: fixed("Annual Registration", "$60", 4, 1),
-  HI: { report: "Annual Report", fee: "$15", rule: { kind: "quarter" } },
+  HI: { report: "Annual Report", fee: "About $15", rule: { kind: "quarter" } },
   ID: anniversary("Annual Report", "$0"),
   IL: anniversary("Annual Report", "$75"),
   IN: anniversary("Business Entity Report", "$32", 2),
   IA: { report: "Biennial Report", fee: "$30", rule: { kind: "fixed", month: 4, day: 1, every: 2, oddYears: true } },
   KS: { report: "Information Report", fee: "$90", rule: { kind: "fixed", month: 4, day: 15, every: 2 } },
   KY: fixed("Annual Report", "$15", 6, 30),
-  LA: anniversary("Annual Report", "$30 to $35"),
+  LA: anniversary("Annual Report", "$35"),
   ME: fixed("Annual Report", "$85", 6, 1),
-  MD: fixed("Annual Report and Personal Property Return", "$300", 4, 15),
-  MA: anniversary("Annual Report", "$500"),
+  MD: fixed("Annual Report and Personal Property Return", "$300 minimum", 4, 15),
+  MA: anniversary("Annual Report", "$520"),
   MI: fixed("Annual Statement", "$25", 2, 15),
   MN: fixed("Annual Renewal", "$0", 12, 31),
   MS: fixed("Annual Report", "$0", 4, 15),
@@ -59,15 +60,22 @@ export const ANNUAL_REPORTS: Record<string, AnnualReport> = {
   SC: none("No annual report for most LLCs"),
   SD: anniversary("Annual Report", "$55"),
   TN: fixed("Annual Report", "$300 minimum", 4, 1),
-  TX: fixed("Public Information Report and Franchise Tax", "$0 for most LLCs", 5, 15),
+  TX: fixed("Public Information Report and Franchise Tax", "$0", 5, 15),
   UT: anniversary("Annual Renewal", "$18"),
   VT: fixed("Annual Report", "$45", 3, 31),
   VA: anniversary("Annual Registration Fee", "$50"),
   WA: anniversary("Annual Report", "$70"),
   WV: fixed("Annual Report", "$25", 6, 30),
   WI: { report: "Annual Report", fee: "$25", rule: { kind: "quarter" } },
-  WY: anniversary("Annual Report", "$60 minimum"),
+  WY: anniversary("Annual Report", "$60"),
 };
+
+/** The state fee in dollars, or null where it depends on the company and needs a quote. */
+export function renewalStateFee(stateCode: string): number | null {
+  const report = ANNUAL_REPORTS[stateCode];
+  if (!report || report.rule.kind === "none" || !/^\$\d+(\.\d+)?$/.test(report.fee)) return null;
+  return Number(report.fee.slice(1));
+}
 
 export interface NextRenewal { fileBy: Date; label: string; days: number }
 

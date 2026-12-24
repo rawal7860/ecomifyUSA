@@ -1,4 +1,5 @@
 import { FORMATION_STATES, stateName } from "@/lib/formationStates";
+import { renewalStateFee } from "@/lib/annualReports";
 import { convertGBPtoUSD, ukData } from "@/lib/ukData";
 
 /**
@@ -55,7 +56,7 @@ export const PRICES = {
   starterBundle: 400,
   salesTaxSetup: 500,
   permitRecovery: 500,
-  taxExemption: 275,
+  annualRenewal: 60,
   filing: { Monthly: 150, Quarterly: 120, Annual: 300 } as Record<string, number>,
   corporateReturn: 800,
   partnershipReturn: 700,
@@ -77,6 +78,13 @@ const entityOptions = [
 const fixed = (label: string, amount: number): PriceResult => ({ lineItems: [{ label, amount }], total: amount, quote: false });
 const sum = (lineItems: LineItem[]): PriceResult => ({ lineItems, total: lineItems.reduce((t, i) => t + i.amount, 0), quote: false });
 const quote = (): PriceResult => ({ lineItems: [], total: 0, quote: true });
+/** Service fee plus the official state fee. LLCs only: corporation fees depend on shares, assets or income. */
+function renewal(state: string, entity: Selections[string]): PriceResult {
+  if (!state || !entity) return sum([]);
+  const fee = entity === "LLC" ? renewalStateFee(state) : null;
+  if (fee === null) return quote();
+  return sum([{ label: "Renewal service", amount: PRICES.annualRenewal }, { label: `Official ${stateName(state)} fee`, amount: fee }]);
+}
 const list = (value: Selections[string]) => (Array.isArray(value) ? value : []);
 
 export const SERVICES: Service[] = [
@@ -175,7 +183,7 @@ export const SERVICES: Service[] = [
     name: "LLC annual report and renewal",
     category: "Renewals and annual filings",
     summary: "Annual or biennial report filed with your state so the company stays in good standing.",
-    priceLabel: "Quote by state",
+    priceLabel: `$${PRICES.annualRenewal} + official state fee`,
     fields: [
       { key: "state", label: "State", type: "state", required: true },
       companyName,
@@ -185,7 +193,7 @@ export const SERVICES: Service[] = [
       { key: "changes", label: "Changes to address, owners or agent", type: "textarea", help: "Leave empty if nothing changed" },
     ],
     documents: [{ ...COMPANY_DOC, required: false }, { label: "Notice from the state", required: false }],
-    price: quote,
+    price: (s) => renewal(String(s.state || ""), s.entity),
   },
   {
     id: "registered-agent-renewal",
@@ -202,7 +210,7 @@ export const SERVICES: Service[] = [
     name: "Delaware franchise tax and annual report",
     category: "Renewals and annual filings",
     summary: "Delaware annual tax for LLCs, or annual report and franchise tax for corporations.",
-    priceLabel: "Quote",
+    priceLabel: `LLC: $${PRICES.annualRenewal} + state tax`,
     fields: [
       companyName,
       { key: "entity", label: "Company type", type: "select", required: true, options: entityOptions },
@@ -211,7 +219,7 @@ export const SERVICES: Service[] = [
       { key: "grossAssets", label: "Total gross assets (USD)", type: "text", help: "Corporations only" },
     ],
     documents: [{ label: "Franchise tax notice", required: false }],
-    price: quote,
+    price: (s) => renewal("DE", s.entity),
   },
   {
     id: "sales-tax-filing",
@@ -263,10 +271,10 @@ export const SERVICES: Service[] = [
     name: "Amazon and Walmart tax exemption",
     category: "Sales tax",
     summary: "Tax-free wholesale purchases on Amazon, Walmart and other suppliers.",
-    priceLabel: `$${PRICES.taxExemption}`,
+    priceLabel: "Quote",
     fields: [companyName, { key: "platforms", label: "Platforms", type: "text", required: true, placeholder: "Amazon Business, Walmart" }],
     documents: [COMPANY_DOC, EIN_DOC, { label: "Sales tax permit", required: false }, ID_DOC],
-    price: () => fixed("Tax exemption", PRICES.taxExemption),
+    price: quote,
   },
   {
     id: "tax-return",

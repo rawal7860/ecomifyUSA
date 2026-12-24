@@ -8,7 +8,7 @@ export default function USSalesTaxCompliancePage() {
   return (
     <>
       <SEO 
-        title="US Sales Tax Compliance | Salestaxus"
+        title="US Sales Tax Compliance | ecomifyUSA"
         description="Professional preparation, registration, and filing of monthly, quarterly, or yearly US sales tax returns across multiple states."
       />
 
@@ -17,7 +17,7 @@ export default function USSalesTaxCompliancePage() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl text-blue-900 flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-blue-600" />
-              Salestaxus LLC
+              ecomifyUSA
             </Link>
             <Link href="/">
               <Button variant="ghost" size="sm" className="gap-2">

@@ -2,13 +2,23 @@ import { SEO } from "@/components/SEO";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DollarSign, FileText, CheckCircle2, Globe, TrendingUp, Shield, ArrowLeft } from "lucide-react";
+import { CalendarCheck, DollarSign, FileText, CheckCircle2, Globe, TrendingUp, Shield, ArrowLeft } from "lucide-react";
+import { ReviewStrip } from "@/components/Reviews";
+import { GOOGLE } from "@/lib/reviews";
 import AccountLink from "@/components/AccountLink";
 import Logo from "@/components/Logo";
 import Footer from "@/components/Footer";
 
 export default function ServicesPage() {
   const services = [
+    {
+      icon: CalendarCheck,
+      id: "annual-renewal",
+      title: "LLC Annual Renewal",
+      price: "$60 + state fee",
+      desc: "Annual or biennial report filed with your state. You pay our $60 plus the official state fee, nothing hidden.",
+      features: ["All States That Require It", "Exact Total Before You Pay", "Due Dates in Your Portal", "Filed Confirmation to Download"]
+    },
     {
       icon: DollarSign,
       id: "sales-tax-setup",
@@ -21,9 +31,9 @@ export default function ServicesPage() {
       icon: TrendingUp,
       id: "delaware-franchise-tax",
       title: "Delaware Franchise Tax",
-      price: "$400 (includes IRS 1120)",
-      desc: "Reduce your tax bill legally. We switch from Authorized Shares to Assumed Par Value Method to minimize taxes.",
-      features: ["Tax Method Analysis", "Minimization to $400", "Annual Report Filing", "IRS Form 1120 + 5472"]
+      price: "LLC: $60 + state tax",
+      desc: "LLCs pay a flat state tax. For corporations we quote, and can switch from Authorized Shares to Assumed Par Value Method to lower the bill.",
+      features: ["Tax Method Analysis", "Lower Corporate Tax Where Possible", "Annual Report Filing", "IRS Form 1120 + 5472"]
     },
     {
       icon: Shield,
@@ -37,7 +47,7 @@ export default function ServicesPage() {
       icon: CheckCircle2,
       id: "tax-exemption",
       title: "Amazon/Walmart Tax Exemption",
-      price: "$275 (46 states)",
+      price: "Free quote",
       desc: "Stop paying tax on wholesale purchases. We get you exempt in 44+ states even with ITIN (no SSN).",
       features: ["Document Verification", "State-by-State Applications", "Platform Integration", "Renewal Monitoring"]
     },
@@ -86,6 +96,7 @@ export default function ServicesPage() {
             <p className="text-xl text-slate-600 max-w-2xl mx-auto">
               Everything you need to form, comply, and scale your US business.
             </p>
+            <ReviewStrip className="mt-5 justify-center" />
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -135,7 +146,7 @@ export default function ServicesPage() {
                     <CheckCircle2 className="w-5 h-5 text-blue-600" /> 500+ International Clients
                   </li>
                   <li className="flex items-center gap-2 text-slate-700">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600" /> 5.0 Rating on Fiverr
+                    <CheckCircle2 className="w-5 h-5 text-blue-600" /> {GOOGLE.rating.toFixed(1)} on Google, {GOOGLE.count} reviews
                   </li>
                   <li className="flex items-center gap-2 text-slate-700">
                     <CheckCircle2 className="w-5 h-5 text-blue-600" /> 100% Legal Method

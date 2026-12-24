@@ -8,7 +8,7 @@ export default function EcommerceTaxExemptionsPage() {
   return (
     <>
       <SEO 
-        title="E-commerce Tax Exemptions | Salestaxus"
+        title="E-commerce Tax Exemptions | ecomifyUSA"
         description="Streamlining the process to secure resale certificates for Amazon, Walmart, and Home Depot."
       />
 
@@ -17,7 +17,7 @@ export default function EcommerceTaxExemptionsPage() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl text-blue-900 flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-blue-600" />
-              Salestaxus LLC
+              ecomifyUSA
             </Link>
             <Link href="/">
               <Button variant="ghost" size="sm" className="gap-2">
@@ -94,7 +94,7 @@ export default function EcommerceTaxExemptionsPage() {
 
           <div className="text-center bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Ready to Save on Sales Tax?</h2>
-            <p className="text-slate-600 mb-6">Starting at $200 per state</p>
+            <p className="text-slate-600 mb-6">Tell us your states and platforms, and we send you a free quote</p>
             <Link href="/checkout?service=tax-exemption">
               <Button size="lg" className="bg-green-600 hover:bg-green-700 px-12 py-6 text-lg">
                 Get Your Certificates

@@ -7,7 +7,8 @@ import { Label } from "@/components/ui/label";
 import { useSession } from "@/hooks/useSession";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { ANNUAL_REPORTS, nextRenewal } from "@/lib/annualReports";
+import { ANNUAL_REPORTS, nextRenewal, renewalStateFee } from "@/lib/annualReports";
+import { PRICES, money } from "@/lib/catalog";
 import { STATES_BY_NAME, stateName } from "@/lib/formationStates";
 
 const EMPTY = { name: "", state_code: "", entity_type: "LLC", formed_on: "" };
@@ -19,6 +20,7 @@ function Company({ company, onRemoved }: { company: Tables<"companies">; onRemov
   const isLlc = company.entity_type === "LLC";
   const rule = ANNUAL_REPORTS[company.state_code];
   const renewal = isLlc ? nextRenewal(company.state_code, company.formed_on) : null;
+  const stateFee = renewalStateFee(company.state_code);
   const soon = renewal && renewal.days <= 60;
 
   const remove = async () => {
@@ -40,7 +42,7 @@ function Company({ company, onRemoved }: { company: Tables<"companies">; onRemov
         <dl className={`mt-4 grid gap-3 rounded-xl p-4 text-sm sm:grid-cols-3 ${soon ? "bg-amber-50" : "bg-slate-50"}`}>
           <div><dt className="text-slate-600">File by</dt><dd className="font-bold">{renewal.label}{soon && (renewal.days < 0 ? ", due now" : renewal.days === 0 ? ", today" : `, in ${renewal.days} ${renewal.days === 1 ? "day" : "days"}`)}</dd></div>
           <div><dt className="text-slate-600">What to file</dt><dd className="font-semibold">{rule.report}</dd></div>
-          <div><dt className="text-slate-600">State fee, before service</dt><dd className="font-semibold">{rule.fee}</dd></div>
+          <div><dt className="text-slate-600">{stateFee === null ? "State fee" : "Total with state fee"}</dt><dd className="font-semibold">{stateFee === null ? `${rule.fee}, we quote the total` : money(PRICES.annualRenewal + stateFee)}</dd></div>
         </dl>
       ) : (
         <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">{isLlc ? `${stateName(company.state_code)} does not ask most LLCs for an annual report. Federal and other state filings can still apply.` : "Corporation dates depend on your tax year. Order a renewal and we confirm the date and fee."}</p>
@@ -98,7 +100,7 @@ export default function CompaniesPage() {
         {!companies && !error && <p role="status" className="text-slate-600">Loading your companies…</p>}
         {companies?.length === 0 && !open && <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><h2 className="text-lg font-bold">No companies yet</h2><p className="mt-1 text-slate-600">Add your LLC to see when its state renewal is due.</p></div>}
         <ul className="space-y-4">{companies?.map((c) => <Company key={c.id} company={c} onRemoved={() => void load()} />)}</ul>
-        {companies && companies.length > 0 && <p className="text-xs text-slate-500">Dates and fees are a guide. We confirm both with the state before you pay.</p>}
+        {companies && companies.length > 0 && <p className="text-xs text-slate-500">Dates are a guide, and totals are for filing on time. If the state has added a late fee, we tell you before we file.</p>}
       </div>
     </PortalLayout>
   );

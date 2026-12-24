@@ -8,7 +8,7 @@ export default function DelawareFranchiseTaxPage() {
   return (
     <>
       <SEO 
-        title="Delaware Franchise Tax Filing | Salestaxus"
+        title="Delaware Franchise Tax Filing | ecomifyUSA"
         description="Expert, timely filing of Delaware Franchise Tax and annual reports to maintain good standing."
       />
 
@@ -17,7 +17,7 @@ export default function DelawareFranchiseTaxPage() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl text-blue-900 flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-blue-600" />
-              Salestaxus LLC
+              ecomifyUSA
             </Link>
             <Link href="/">
               <Button variant="ghost" size="sm" className="gap-2">
@@ -47,8 +47,8 @@ export default function DelawareFranchiseTaxPage() {
             </CardHeader>
             <CardContent>
               <p className="text-slate-700 leading-relaxed">
-                Delaware requires all LLCs and corporations to file annual franchise tax and annual reports by <strong>March 1st</strong>. 
-                Missing this deadline results in $200 penalties, interest charges, and potential loss of good standing status.
+                Delaware corporations file an annual report and pay franchise tax by <strong>March 1</strong>. LLCs pay a flat annual tax by <strong>June 1</strong>.
+                Missing the deadline results in $200 penalties, interest charges, and potential loss of good standing status.
               </p>
             </CardContent>
           </Card>
@@ -100,12 +100,12 @@ export default function DelawareFranchiseTaxPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="text-center p-6 bg-slate-50 rounded-lg border-2 border-blue-300">
                   <h3 className="font-bold text-lg mb-2">LLC Filing</h3>
-                  <p className="text-4xl font-bold text-blue-600 mb-2">$250</p>
-                  <p className="text-sm text-slate-600">Includes $300 state franchise tax</p>
+                  <p className="text-4xl font-bold text-blue-600 mb-2">$60</p>
+                  <p className="text-sm text-slate-600">Plus the $400 Delaware LLC tax, $460 in total</p>
                 </div>
                 <div className="text-center p-6 bg-slate-50 rounded-lg border-2 border-blue-300">
                   <h3 className="font-bold text-lg mb-2">Corporation Filing</h3>
-                  <p className="text-4xl font-bold text-blue-600 mb-2">$350</p>
+                  <p className="text-4xl font-bold text-blue-600 mb-2">Quote</p>
                   <p className="text-sm text-slate-600">Tax calculated based on shares</p>
                 </div>
               </div>
@@ -114,7 +114,7 @@ export default function DelawareFranchiseTaxPage() {
 
           <div className="text-center bg-gradient-to-r from-amber-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Avoid Late Penalties</h2>
-            <p className="text-slate-600 mb-6">Let us handle your Delaware filing before the March 1st deadline</p>
+            <p className="text-slate-600 mb-6">Let us handle your Delaware filing before your deadline: June 1 for LLCs, March 1 for corporations</p>
             <Link href="/checkout?service=delaware-franchise-tax">
               <Button size="lg" className="bg-amber-600 hover:bg-amber-700 px-12 py-6 text-lg">
                 File Now
