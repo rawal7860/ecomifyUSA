@@ -13,7 +13,7 @@ order and download the finished documents at `/portal`. Staff work at `/admin`.
    - `ADMIN_PASSWORD`, if it is not set for previews already
 3. **Supabase, Authentication, URL Configuration, Redirect URLs:** add
    - `https://ecomifyusa.com/**`
-   - `https://deploy-preview-*--fastidious-donut-f53220.netlify.app/**` (use your site name if it differs)
+   - `https://deploy-preview-*--ecomifyusa.netlify.app/**`
 
 Test card: `4242 4242 4242 4242`, any future date, any CVC. The preview uses the real database, so delete test orders later.
 
