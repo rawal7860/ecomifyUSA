@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { authService } from "@/services/authService";
+import { authService, safeNext } from "@/services/authService";
 import { CheckCircle2, Building2, Star, Info } from "lucide-react";
 
 export default function LoginPage() {
@@ -18,26 +18,30 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  const next = safeNext(router.query.next);
+
   useEffect(() => {
-    if (router.query.message) {
-      setMessage(router.query.message as string);
-    }
-  }, [router.query]);
+    if (!router.isReady) return;
+    if (typeof router.query.message === "string") setMessage(router.query.message.slice(0, 200));
+    // Already signed in: go straight to the portal.
+    void authService.getCurrentSession().then((session) => { if (session) void router.replace(next); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setMessage("");
     setLoading(true);
-
-    try {
-      await authService.signIn(email, password);
-      router.push("/dashboard");
-    } catch (err: any) {
-      setError(err.message || "Invalid login credentials");
-    } finally {
+    const { user, error: signInError } = await authService.signIn(email.trim(), password);
+    if (!user) {
+      setError(signInError?.message === "Email not confirmed"
+        ? "Please confirm your email first. Check your inbox and spam folder for our link."
+        : signInError?.message || "Wrong email or password.");
       setLoading(false);
+      return;
     }
+    await router.push(next);
   };
 
   return (
@@ -162,7 +166,7 @@ export default function LoginPage() {
 
                 <p className="text-sm text-center text-slate-600">
                   Don&apos;t have an account?{" "}
-                  <Link href="/signup" className="text-blue-600 hover:text-blue-700 font-semibold">
+                  <Link href={{ pathname: "/signup", query: router.query.next ? { next } : {} }} className="text-blue-600 hover:text-blue-700 font-semibold">
                     Create Account
                   </Link>
                 </p>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import { api } from "@/lib/api";
 import { getSalesTaxSupabase, type SalesTaxClient } from "@/lib/salestax";
 
 export function useSalesTaxClient() {
@@ -20,8 +21,8 @@ export function useSalesTaxClient() {
         }
         const { data, error: queryError } = await supabase.from("salestax_clients").select("*").eq("user_id", session.user.id).maybeSingle();
         if (queryError) throw queryError;
-        if (!data) throw new Error("Your sales tax profile could not be found. Please contact support.");
-        if (active) setClient(data as SalesTaxClient);
+        const record = data || (await api<{ client: SalesTaxClient }>("/api/salestax/ensure-client", { method: "POST" })).client;
+        if (active) setClient(record as SalesTaxClient);
       } catch (loadError) {
         if (active) setError(loadError instanceof Error ? loadError.message : "Unable to load your account.");
       } finally {

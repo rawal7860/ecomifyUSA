@@ -1,6 +1,6 @@
 import { createHmac, createHash, randomBytes, timingSafeEqual, createCipheriv, createDecipheriv } from "crypto";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { createClient } from "@supabase/supabase-js";
+import { supabaseAdmin } from "@/lib/server/supabaseAdmin";
 
 const COOKIE_NAME = "salestax_admin";
 const SESSION_MAX_AGE = 60 * 60 * 12;
@@ -26,11 +26,11 @@ function createSessionToken() {
 }
 
 export function setAdminCookie(res: NextApiResponse) {
-  res.setHeader("Set-Cookie", `${COOKIE_NAME}=${createSessionToken()}; HttpOnly; Path=/api/salestax; SameSite=Strict; Max-Age=${SESSION_MAX_AGE}${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
+  res.setHeader("Set-Cookie", `${COOKIE_NAME}=${createSessionToken()}; HttpOnly; Path=/api; SameSite=Strict; Max-Age=${SESSION_MAX_AGE}${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
 }
 
 export function clearAdminCookie(res: NextApiResponse) {
-  res.setHeader("Set-Cookie", `${COOKIE_NAME}=; HttpOnly; Path=/api/salestax; SameSite=Strict; Max-Age=0${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
+  res.setHeader("Set-Cookie", `${COOKIE_NAME}=; HttpOnly; Path=/api; SameSite=Strict; Max-Age=0${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
 }
 
 export function hasAdminSession(req: NextApiRequest) {
@@ -45,12 +45,7 @@ export function hasAdminSession(req: NextApiRequest) {
   } catch { return false; }
 }
 
-export function getAdminSupabase() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("Supabase environment variables are not configured.");
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
+export const getAdminSupabase = supabaseAdmin;
 
 function encryptionKey() {
   const secret = process.env.SALESTAX_CREDENTIALS_KEY || process.env.ADMIN_PASSWORD;

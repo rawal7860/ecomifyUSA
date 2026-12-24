@@ -50,6 +50,7 @@ export default function Footer() {
                             <li><Link href="/case-studies" className="hover:text-white transition-colors">Case Studies</Link></li>
                             <li><Link href="/services" className="hover:text-white transition-colors">All Services</Link></li>
                             <li><Link href="/checkout" className="hover:text-white transition-colors">Get Started</Link></li>
+                            <li><Link href="/portal" className="hover:text-white transition-colors">Client Portal</Link></li>
                             <li><Link href="/" className="hover:text-white transition-colors">USA Map</Link></li>
                             <li><Link href="/" className="hover:text-white transition-colors">UK Map</Link></li>
                         </ul>

@@ -124,7 +124,7 @@ export default function GlobalEcommerceSupportPage() {
           <div className="text-center bg-gradient-to-r from-cyan-50 to-blue-50 p-8 rounded-xl">
             <h2 className="text-2xl font-bold text-slate-900 mb-4">Sell Globally with Confidence</h2>
             <p className="text-slate-600 mb-6">Custom pricing based on countries and transaction volume</p>
-            <Link href="/signup">
+            <Link href="/checkout?service=custom">
               <Button size="lg" className="bg-cyan-600 hover:bg-cyan-700 px-12 py-6 text-lg">
                 Get Started
               </Button>

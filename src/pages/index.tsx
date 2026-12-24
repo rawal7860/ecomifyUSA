@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { USMap } from "@/components/USMap";
 import { UKMap } from "@/components/UKMap";
 import Footer from "@/components/Footer";
+import AccountLink from "@/components/AccountLink";
 import Logo from "@/components/Logo";
 import { SEO } from "@/components/SEO";
 
@@ -212,11 +213,13 @@ export default function HomePage() {
                         <nav className="hidden md:flex items-center gap-8">
                             <Link href="/case-studies" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Case Studies</Link>
                             <Link href="/services" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">Services</Link>
+                            <AccountLink />
                             <Link href="/checkout">
                                 <Button className="bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/20">Get Started</Button>
                             </Link>
                         </nav>
-                        <div className="md:hidden">
+                        <div className="flex items-center gap-1 md:hidden">
+                            <AccountLink />
                             <Link href="/checkout">
                                 <Button size="sm" className="bg-blue-600 hover:bg-blue-700">Get Started</Button>
                             </Link>

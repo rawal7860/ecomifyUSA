@@ -15,8 +15,85 @@ export type Database = {
   }
   public: {
     Tables: {
+      companies: {
+        Row: {
+          created_at: string
+          entity_type: string
+          formed_on: string
+          id: string
+          name: string
+          state_code: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          entity_type?: string
+          formed_on: string
+          id?: string
+          name: string
+          state_code: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          entity_type?: string
+          formed_on?: string
+          id?: string
+          name?: string
+          state_code?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      order_documents: {
+        Row: {
+          created_at: string
+          file_name: string
+          id: string
+          kind: string
+          label: string
+          mime_type: string
+          order_id: string
+          size_bytes: number
+          storage_path: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          id?: string
+          kind: string
+          label: string
+          mime_type?: string
+          order_id: string
+          size_bytes?: number
+          storage_path: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          id?: string
+          kind?: string
+          label?: string
+          mime_type?: string
+          order_id?: string
+          size_bytes?: number
+          storage_path?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
+          client_message: string | null
+          completed_at: string | null
+          details: Json
+          line_items: Json
+          paid_at: string | null
+          service_id: string | null
+          stripe_payment_intent: string | null
+          stripe_session_id: string | null
           addons: Json | null
           amount: number
           business_name: string
@@ -41,6 +118,14 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          client_message?: string | null
+          completed_at?: string | null
+          details?: Json
+          line_items?: Json
+          paid_at?: string | null
+          service_id?: string | null
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string | null
           addons?: Json | null
           amount: number
           business_name: string
@@ -65,6 +150,14 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          client_message?: string | null
+          completed_at?: string | null
+          details?: Json
+          line_items?: Json
+          paid_at?: string | null
+          service_id?: string | null
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string | null
           addons?: Json | null
           amount?: number
           business_name?: string

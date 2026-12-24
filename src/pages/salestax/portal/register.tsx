@@ -15,11 +15,17 @@ export default function SalesTaxRegisterPage() {
     event.preventDefault(); setError(""); setBusy(true);
     try {
       const supabase = getSalesTaxSupabase();
-      const { data, error: authError } = await supabase.auth.signUp({ email: values.email.trim(), password: values.password, options: { data: { full_name: values.full_name, company_name: values.company_name } } });
+      const { data, error: authError } = await supabase.auth.signUp({
+        email: values.email.trim(),
+        password: values.password,
+        options: {
+          // The sales tax record is created from this on first sign in.
+          data: { full_name: values.full_name.trim(), company_name: values.company_name.trim(), platform: values.platform, phone: values.phone.trim() },
+          emailRedirectTo: `${window.location.origin}/confirm-email?next=/salestax/portal/dashboard`,
+        },
+      });
       if (authError) throw authError;
-      if (!data.user) throw new Error("Account creation could not be completed. Please try again.");
-      const { error: profileError } = await supabase.from("salestax_clients").insert({ user_id: data.user.id, full_name: values.full_name.trim(), email: values.email.trim(), company_name: values.company_name.trim(), platform: values.platform, phone: values.phone.trim() });
-      if (profileError) throw profileError;
+      if (!data.user || (!data.session && data.user.identities?.length === 0)) throw new Error("This email already has an account. Please sign in instead.");
       if (data.session) window.location.assign("/salestax/portal/dashboard");
       else setConfirmEmail(true);
     } catch (submitError) {

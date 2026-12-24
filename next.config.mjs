@@ -34,6 +34,12 @@ const nextConfig = {
       rules: getTurboRules(),
     },
   },
+  async redirects() {
+    return [
+      { source: "/dashboard", destination: "/portal", permanent: false },
+      { source: "/order-confirmation", destination: "/portal", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {
